@@ -5950,6 +5950,30 @@ function backfillEosm085(){
   if(kept){ const rec2 = incidents.find(x => x.eosm === 'EOSM-085-KKS-ENV'); if(rec2) rec2.earlyLearnings = kept; }
   return r;
 }
+function backfillEosm088(){
+  // keep early learnings the user has edited and saved; seed them only once
+  const rec = (typeof incidents !== 'undefined') ? incidents.find(r => r.eosm === 'EOSM-088-KKS-LSR') : null;
+  const kept = rec && rec.earlyLearnings && rec.earlyLearnings.updated ? rec.earlyLearnings : null;
+  const r = backfillByEosm('EOSM-088', EOSM088_DATA);
+  if(kept){ const rec2 = incidents.find(x => x.eosm === 'EOSM-088-KKS-LSR'); if(rec2) rec2.earlyLearnings = kept; }
+  return r;
+}
+function backfillEosm089(){
+  // keep early learnings the user has edited and saved; seed them only once
+  const rec = (typeof incidents !== 'undefined') ? incidents.find(r => r.eosm === 'EOSM-089-PBS-NM') : null;
+  const kept = rec && rec.earlyLearnings && rec.earlyLearnings.updated ? rec.earlyLearnings : null;
+  const r = backfillByEosm('EOSM-089', EOSM089_DATA);
+  if(kept){ const rec2 = incidents.find(x => x.eosm === 'EOSM-089-PBS-NM'); if(rec2) rec2.earlyLearnings = kept; }
+  return r;
+}
+function backfillEosm090(){
+  // keep early learnings the user has edited and saved; seed them only once
+  const rec = (typeof incidents !== 'undefined') ? incidents.find(r => r.eosm === 'EOSM-090-PBS-PD') : null;
+  const kept = rec && rec.earlyLearnings && rec.earlyLearnings.updated ? rec.earlyLearnings : null;
+  const r = backfillByEosm('EOSM-090', EOSM090_DATA);
+  if(kept){ const rec2 = incidents.find(x => x.eosm === 'EOSM-090-PBS-PD'); if(rec2) rec2.earlyLearnings = kept; }
+  return r;
+}
 function backfillEosm079(){
   // keep early learnings the user has edited and saved; seed them only once
   const rec = (typeof incidents !== 'undefined') ? incidents.find(r => r.eosm === 'EOSM-079-WEN-SEC') : null;
@@ -6792,6 +6816,415 @@ const EOSM085_DATA = {
   "rootCause": "KKS preliminary: no mandatory heavy equipment defect tag-out and weak enforcement of secondary containment. To be strengthened in the full investigation.",
   "corrective": "Immediate: crane tagged out; bucket to TPS B3; soil excavated and disposed of as B3 waste. Replace and pressure-test the O-ring before release.",
   "attachments": []
+};
+
+
+const EOSM088_DATA = {
+  "spheraId": "",
+  "noInjury": true,
+  "processSafetyFundamentals": "",
+  "assetRulesViolation": "Not Applicable (N/A)",
+  "fimList": [],
+  "lessonsLearned": [],
+  "status": "Investigating",
+  "tripodNotes": "**Defences (DF):** no night-overtime readiness check (PTW and illumination) before deployment.\n**Procedures (PR):** overtime plan changes not controlled; no rule on who may direct field work.\n**Organization (OR):** unclear role boundaries; schedule pressure over compliance.\n**Hardware (HW):** inadequate illumination at PRK-7.",
+  "eosm": "EOSM-088-KKS-LSR",
+  "title": "Overtime Insulation Work Without Valid PTW and Inadequate Illumination at PRK-7",
+  "classification": "LSR Violation",
+  "date": "2026-11-18",
+  "time": "20:00",
+  "location": "Piperack-7 (PRK-7), Sei Mangkei, North Sumatra",
+  "area": "Piperack-7 (PRK-7), Sei Mangkei, North Sumatra",
+  "contractor": "KKS",
+  "type": "LSR Violation",
+  "subtype": "Work authorisation",
+  "activity": "Night overtime insulation installation, commissioning phase (KKS subcontractor Dumas)",
+  "casualty": "Not Applicable (N/A) - NIL",
+  "shellControl": "Yes",
+  "description": "A Dumas (KKS subcontractor) foreman and 3 insulation workers worked at PRK-7 without an open PTW and with inadequate illumination. PRK-7 was excluded from the approved overtime plan. Dumas Project Control instructed the crew to work there. EcoOils HSSE found the work during night monitoring. Dumas Project Control said a permit existed, and the foreman then confirmed none was open. No injury or damage is reported.",
+  "immediateActions": "Stop Work Authority used and work halted.\nWorkers, foreman and Project Control left the area, and their ID badges were taken for HSSE review and re-induction.\nArea checked: no tools or loose materials left on the piperack.\nViolation escalated to Commissioning Management and the EcoOils HSSE Manager.\nStand-down held for insulation work.",
+  "actualRatings": {
+    "People": 0,
+    "Assets": 0,
+    "Environment": 0,
+    "Reputation": 0
+  },
+  "potentialRatings": {
+    "People": {
+      "severity": 4,
+      "likelihood": "B"
+    },
+    "Assets": {
+      "severity": 0,
+      "likelihood": "B"
+    },
+    "Environment": {
+      "severity": 0,
+      "likelihood": "B"
+    },
+    "Reputation": {
+      "severity": 0,
+      "likelihood": "B"
+    }
+  },
+  "incidentConsequences": "Actual - none reported: no injury, no damage. Potential - P4B: night work at height on a piperack with inadequate illumination, next to live commissioning lines, could cause a fall, struck-by or SIMOPS conflict with a fatal outcome, and nobody in the control room or HSSE knew people were there.",
+  "investigationDetails": "KKS report R01 (preliminary investigation), reviewed and strengthened by EcoOils HSSE. 5-Why and corrective actions rewritten by EcoOils HSSE; KKS original recorded in related facts.",
+  "investigationTeam": "EcoOils HSSE Manager; Dumas HSE Officer.",
+  "investigationDate": "2026-11-18",
+  "problemStatement": "Insulation work was performed at PRK-7 during night overtime without an open PTW and with inadequate illumination, on a verbal instruction from Dumas Project Control.",
+  "expectation": "All overtime work in commissioning is pre-planned, assessed for site readiness including illumination, covered by an approved PTW, and verified by the Area Authority and HSSE before work starts.",
+  "actualCondition": "PRK-7 was outside the approved overtime plan and had no PTW. The area had inadequate illumination. Dumas Project Control sent the crew in, and the foreman started work on a verbal instruction without a permit.",
+  "impactPotential": "Fall from height, struck-by or SIMOPS conflict with live commissioning lines, and loss of emergency accountability for people working at night.",
+  "incidentSequence": "The approved overtime plan covered Piperacks 1 to 5, PBr 1, FFA and the Tank Farm, and excluded PRK-7. The area team found inadequate illumination at PRK-7 and opened no PTW. Dumas Project Control instructed the insulation crew to work at PRK-7. The foreman and 3 workers began insulation in the area with inadequate illumination. At 20:00 an EcoOils HSSE officer on night monitoring saw the work and asked about the permit. Project Control said a permit existed. At 20:02 the foreman said no PTW was open. The officer stopped the work and took the ID badges of Project Control, the foreman and the 3 workers.",
+  "relatedFacts": "KKS/Dumas report R01 (KKS Site HSE). Dumas is a KKS subcontractor, so KKS as implementation contractor is responsible for it. Project Control stated a permit existed when none did (integrity breach for the investigation). Report issues: names replaced by roles in this record; header ratings are zero while the text rates potential 4 (High); photo caption 'Clean up the contamination soil' and 'Leader must be monitoring' are copied from another report; PTW document boxes empty; no real photos; the investigation team lists the EcoOils HSSE Manager, to be confirmed. KKS original 5-Why: Why 5 'lack of strict role boundary enforcement and absence of a mandatory night-shift PTW and lighting verification checklist'.",
+  "supportingDocsStatus": "KKS report R01 only. No photos, PTW or statements attached.",
+  "fiveWhys": [
+    "Why were workers insulating at PRK-7 without a PTW? - Dumas Project Control told the crew to move there during overtime, and the foreman started work on a verbal instruction without checking for a permit.",
+    "Why did the instruction ignore the permit? - PRK-7 was outside the approved overtime plan and no PTW had been opened because the area had inadequate illumination, which the area team had already identified.",
+    "Why was the crew redirected anyway? - Schedule pressure to speed up insulation progress, and Project Control treated moving a crew to an adjacent piperack as a minor logistics change.",
+    "Why did Project Control give the instruction and the foreman accept it? - Roles were not clear: a non-Area-Authority role could direct field crews, and supervisors deferred to schedule instructions over 'No PTW, No Work'.",
+    "Why was this not prevented before work began? - Dumas and KKS management had not defined who may direct field work, required no night-overtime readiness check (open PTW, verified illumination, Area Authority sign-off) before crews deployed, and did not balance schedule pressure with a stop-work expectation."
+  ],
+  "tripodFactors": [
+    "DF",
+    "PR",
+    "OR",
+    "HW"
+  ],
+  "immediateCauseOther": "Failure to follow procedure: work without a valid PTW on a verbal instruction; false statement on permit status; work at height at night with inadequate illumination.",
+  "recommendation": "Role directive, overtime readiness checklist, controlled overtime plan changes, illumination before night work, Stop Work Authority refresher, subcontractor oversight and EcoOils spot-checks (see actions).",
+  "correctiveActionsTable": [
+    {
+      "description": "Disciplinary action to Dumas Project Control. (KKS action)",
+      "lead": "KKS-Dumas HSE",
+      "dateIssued": "2026-11-19",
+      "targetDate": "2026-11-19",
+      "status": "Open",
+      "closeoutEvidence": [],
+      "closeoutJustification": ""
+    },
+    {
+      "description": "Mandatory re-induction for all personnel involved. (KKS action)",
+      "lead": "KKS-Dumas HSE",
+      "dateIssued": "2026-11-19",
+      "targetDate": "2026-11-19",
+      "status": "Open",
+      "closeoutEvidence": [],
+      "closeoutJustification": ""
+    },
+    {
+      "description": "Stand-down for insulation work. (KKS action)",
+      "lead": "Dumas Site Manager",
+      "dateIssued": "2026-11-19",
+      "targetDate": "2026-11-19",
+      "status": "Open",
+      "closeoutEvidence": [],
+      "closeoutJustification": ""
+    },
+    {
+      "description": "Revise the overtime JHA to define strict work boundary limits and prohibit any activity outside the approved scope, area and valid PTW. (KKS action)",
+      "lead": "KKS-Dumas HSE",
+      "dateIssued": "2026-11-19",
+      "targetDate": "2026-11-20",
+      "status": "Open",
+      "closeoutEvidence": [],
+      "closeoutJustification": ""
+    },
+    {
+      "description": "Issue a directive that only the Area Authority and PTW Coordinator may instruct field work, with signed acknowledgement from all Dumas supervisors and Project Control. (proposed by EcoOils HSSE)",
+      "lead": "Dumas Site Manager / KKS Site Project Manager",
+      "dateIssued": "2026-11-19",
+      "targetDate": "2026-11-25",
+      "status": "Open",
+      "closeoutEvidence": [],
+      "closeoutJustification": ""
+    },
+    {
+      "description": "Introduce a mandatory overtime readiness checklist (PTW open, illumination verified, Area Authority sign-off) before any overtime deployment; copy filed with the overtime plan. (proposed by EcoOils HSSE)",
+      "lead": "KKS Commissioning with EcoOils Area Authority",
+      "dateIssued": "2026-11-19",
+      "targetDate": "2026-11-24",
+      "status": "Open",
+      "closeoutEvidence": [],
+      "closeoutJustification": ""
+    },
+    {
+      "description": "Any change to the overtime plan is written and approved by the Area Authority, and the approved plan is posted at site. (proposed by EcoOils HSSE)",
+      "lead": "KKS Commissioning",
+      "dateIssued": "2026-11-19",
+      "targetDate": "2026-11-24",
+      "status": "Open",
+      "closeoutEvidence": [],
+      "closeoutJustification": ""
+    },
+    {
+      "description": "Provide temporary lighting at PRK-7 and verify it before any night work. (proposed by EcoOils HSSE)",
+      "lead": "Dumas",
+      "dateIssued": "2026-11-19",
+      "targetDate": "2026-11-24",
+      "status": "Open",
+      "closeoutEvidence": [],
+      "closeoutJustification": ""
+    },
+    {
+      "description": "Stop Work Authority refresher with practical scenarios for all Dumas foremen and supervisors, 100% attendance recorded. (proposed by EcoOils HSSE)",
+      "lead": "Dumas HSE",
+      "dateIssued": "2026-11-19",
+      "targetDate": "2026-11-28",
+      "status": "Open",
+      "closeoutEvidence": [],
+      "closeoutJustification": ""
+    },
+    {
+      "description": "KKS oversight checks of Dumas night work for 4 weeks, with checklists shared with EcoOils HSSE. (proposed by EcoOils HSSE)",
+      "lead": "KKS HSE",
+      "dateIssued": "2026-11-19",
+      "targetDate": "2026-12-18",
+      "status": "Open",
+      "closeoutEvidence": [],
+      "closeoutJustification": ""
+    },
+    {
+      "description": "EcoOils HSSE spot-checks night overtime for 4 weeks and shares the results. (proposed by EcoOils HSSE)",
+      "lead": "EcoOils HSSE",
+      "dateIssued": "2026-11-19",
+      "targetDate": "2026-12-18",
+      "status": "Open",
+      "closeoutEvidence": [],
+      "closeoutJustification": ""
+    }
+  ],
+  "rootCause": "Dumas and KKS management had not defined who may direct field work and required no night-overtime readiness check (PTW and illumination); schedule pressure was not balanced with a stop-work expectation.",
+  "corrective": "Immediate: work stopped, badges taken, re-induction, stand-down. See the corrective action table for the preventive actions.",
+  "earlyLearnings": {
+    "whatHappened": "A Dumas foreman and 3 workers did night insulation at PRK-7 without an open PTW and with inadequate illumination, on an instruction from Dumas Project Control.",
+    "earlyFindings": "PRK-7 was excluded from the overtime plan and had no PTW.\nProject Control redirected the crew on a verbal instruction.\nProject Control said a permit existed when none did.\nEcoOils HSSE found it on night monitoring.",
+    "keyLearnings": "No PTW, no work: never change work scope or location without formal re-authorisation.\nOnly the Area Authority and PTW Coordinator may direct field work.\nNight overtime starts only after the PTW is open and illumination is verified.\nAnyone can and must use Stop Work Authority, even against a schedule instruction.",
+    "immediateActions": "Work stopped, badges taken for review and re-induction, area checked, violation escalated, stand-down held.",
+    "lsrRule": "Work Authorisation: work with a valid permit when required; never change work scope or location without formal re-authorisation.",
+    "preparedBy": "HSSE Manager - Project",
+    "standDownDate": ""
+  }
+};
+
+
+const EOSM089_DATA = {
+  "spheraId": "",
+  "noInjury": true,
+  "processSafetyFundamentals": "",
+  "assetRulesViolation": "Not Applicable (N/A)",
+  "fimList": [],
+  "lessonsLearned": [],
+  "status": "Investigating",
+  "tripodNotes": "",
+  "eosm": "EOSM-089-PBS-NM",
+  "title": "Welding Machine Legrand Connector Smoking During Hot Work at WWTP",
+  "classification": "Near Miss",
+  "date": "2026-11-19",
+  "time": "09:40",
+  "location": "WWTP, Sei Mangkei, North Sumatra",
+  "area": "WWTP, Sei Mangkei, North Sumatra",
+  "contractor": "PBS",
+  "type": "Near Miss",
+  "subtype": "Unsafe condition",
+  "activity": "Hot work by the steel team using a welding machine",
+  "casualty": "Not Applicable (N/A) - NIL",
+  "shellControl": "Yes",
+  "description": "During hot work by the steel team, the welding machine Legrand connector gave off smoke. The connector was cracked and water entered through the crack. The connector was damaged. No injury or fire is reported.",
+  "immediateActions": "Hot work stopped temporarily.\nConnector replaced with a new one.",
+  "actualRatings": {
+    "People": 0,
+    "Assets": 1,
+    "Environment": 0,
+    "Reputation": 0
+  },
+  "potentialRatings": {
+    "People": {
+      "severity": 2,
+      "likelihood": "B"
+    },
+    "Assets": {
+      "severity": 1,
+      "likelihood": "B"
+    },
+    "Environment": {
+      "severity": 0,
+      "likelihood": "B"
+    },
+    "Reputation": {
+      "severity": 0,
+      "likelihood": "B"
+    }
+  },
+  "incidentConsequences": "Actual - connector damaged, no injury and no fire. Potential - P2B (proposed): electric shock or burn, and a fire risk because it happened during hot work.",
+  "investigationDetails": "PBS interim report (Indonesian), preliminary investigation. No 5-Why or SMART actions yet. Witness: HSSE EcoOils.",
+  "investigationTeam": "To be assigned (PBS HSSE Manager with EcoOils HSSE).",
+  "investigationDate": "2026-11-19",
+  "problemStatement": "The Legrand connector of a welding machine smoked during hot work after water entered through a crack in it.",
+  "expectation": "Electrical equipment used for hot work is inspected before use and protected from water.",
+  "actualCondition": "The connector was cracked, water entered, and it smoked during hot work.",
+  "impactPotential": "Electric shock, burn or fire during hot work.",
+  "incidentSequence": "The steel team was doing hot work with a welding machine. The Legrand connector was cracked, water entered through the crack and it gave off smoke. Hot work was stopped and the connector was replaced.",
+  "relatedFacts": "PBS preliminary cause: HSE and workers did not check the work equipment before the activity started. Not stated: weather or wet conditions, RCD or ELCB protection, inspection or tag status, hot work permit, fire watch and extinguisher, who was nearby, whether anyone was shocked, the connector location. Report has no ratings, 5-Why or SMART actions; its corrective actions are 'replace the connector' and 'HSE and workers check tools before use'.",
+  "supportingDocsStatus": "PBS interim report with 3 photos (location, connector at the time, connector after repair).",
+  "fiveWhys": [],
+  "tripodFactors": [],
+  "immediateCauseOther": "Cracked connector used for hot work; water entry; no pre-use check.",
+  "recommendation": "To be set once PBS submits the investigation with 5-Why and SMART actions.",
+  "correctiveActionsTable": [
+    {
+      "description": "Replace the connector with a new one. (PBS action)",
+      "lead": "PBS HSE",
+      "dateIssued": "2026-11-19",
+      "targetDate": "2026-11-19",
+      "status": "Open",
+      "closeoutEvidence": [],
+      "closeoutJustification": ""
+    },
+    {
+      "description": "HSE and workers check work equipment before use. (PBS action)",
+      "lead": "PBS HSE",
+      "dateIssued": "2026-11-19",
+      "targetDate": "2026-11-19",
+      "status": "Open",
+      "closeoutEvidence": [],
+      "closeoutJustification": ""
+    },
+    {
+      "description": "Inspect all PBS welding sets, extension leads and connectors at WWTP and other areas, with a signed checklist and photos. (proposed by EcoOils HSSE)",
+      "lead": "PBS HSE",
+      "dateIssued": "2026-11-19",
+      "targetDate": "2026-11-22",
+      "status": "Open",
+      "closeoutEvidence": [],
+      "closeoutJustification": ""
+    },
+    {
+      "description": "Fit RCD protection on all welding power supplies and test it. (proposed by EcoOils HSSE)",
+      "lead": "PBS Electrical",
+      "dateIssued": "2026-11-19",
+      "targetDate": "2026-11-24",
+      "status": "Open",
+      "closeoutEvidence": [],
+      "closeoutJustification": ""
+    },
+    {
+      "description": "Apply a colour-coded monthly inspection tag to every electrical tool and remove untagged items from site. (proposed by EcoOils HSSE)",
+      "lead": "PBS HSE",
+      "dateIssued": "2026-11-19",
+      "targetDate": "2026-11-26",
+      "status": "Open",
+      "closeoutEvidence": [],
+      "closeoutJustification": ""
+    },
+    {
+      "description": "Brief all PBS welders and the steel team on pre-use checks, with a signed attendance record. (proposed by EcoOils HSSE)",
+      "lead": "PBS HSE",
+      "dateIssued": "2026-11-19",
+      "targetDate": "2026-11-22",
+      "status": "Open",
+      "closeoutEvidence": [],
+      "closeoutJustification": ""
+    },
+    {
+      "description": "Require wet-condition protection (covers or raised connectors) for outdoor electrical connections. (proposed by EcoOils HSSE)",
+      "lead": "PBS Site Manager",
+      "dateIssued": "2026-11-19",
+      "targetDate": "2026-11-26",
+      "status": "Open",
+      "closeoutEvidence": [],
+      "closeoutJustification": ""
+    }
+  ],
+  "rootCause": "To be determined; PBS preliminary: no equipment check before work.",
+  "corrective": "Immediate: hot work stopped; connector replaced.",
+  "earlyLearnings": {
+    "whatHappened": "A cracked welding machine connector let water in and smoked during hot work.",
+    "earlyFindings": "The connector was cracked and not checked before use.\nHot work stopped and the connector was replaced.",
+    "keyLearnings": "Check every connector and lead before welding starts.\nKeep electrical connections out of water.\nStop hot work at the first sign of smoke.",
+    "immediateActions": "Hot work stopped; connector replaced.",
+    "lsrRule": "",
+    "preparedBy": "HSSE Manager - Project",
+    "standDownDate": ""
+  }
+};
+
+
+const EOSM090_DATA = {
+  "spheraId": "",
+  "noInjury": false,
+  "processSafetyFundamentals": "",
+  "assetRulesViolation": "Not Applicable (N/A)",
+  "fimList": [],
+  "lessonsLearned": [],
+  "status": "Investigating",
+  "tripodNotes": "",
+  "eosm": "EOSM-090-PBS-PD",
+  "title": "Temporary Water Tank Fell From Scaffold Support, Fence and Cable Tray Damaged",
+  "classification": "Property Damage",
+  "date": "2026-11-19",
+  "time": "12:15",
+  "location": "PBS temporary toilet area, Sei Mangkei, North Sumatra",
+  "area": "PBS temporary toilet area, Sei Mangkei, North Sumatra",
+  "contractor": "PBS",
+  "type": "Property Damage",
+  "subtype": "Equipment damage",
+  "activity": "Temporary water supply for the PBS toilet",
+  "casualty": "To be confirmed",
+  "shellControl": "Yes",
+  "description": "A temporary water tank supplying the PBS toilet fell about 1.5 m from its scaffold support. The ground was soft and unstable, and the scaffold had not been inspected. The tank damaged the nearby fence and an installed cable tray. The quantity of water in the tank is unknown.",
+  "immediateActions": "Water connection to the tank terminated.\nRecovery of the tank commenced.\nArea barricaded and made safe for the recovery.\nDamaged fence and cable tray inspected, and cables checked and inspected.\nScaffold taken out of use.",
+  "actualRatings": {
+    "People": 0,
+    "Assets": 1,
+    "Environment": 0,
+    "Reputation": 0
+  },
+  "potentialRatings": {
+    "People": {
+      "severity": 2,
+      "likelihood": "B"
+    },
+    "Assets": {
+      "severity": 1,
+      "likelihood": "B"
+    },
+    "Environment": {
+      "severity": 0,
+      "likelihood": "B"
+    },
+    "Reputation": {
+      "severity": 0,
+      "likelihood": "B"
+    }
+  },
+  "incidentConsequences": "Actual - damage to the fence and an installed cable tray (A1, extent to be confirmed). Potential - P2B (proposed): a tank falling about 1.5 m can injure anyone nearby; weight depends on the volume, which is unknown.",
+  "investigationDetails": "Preliminary notification. Investigation to follow.",
+  "investigationTeam": "To be assigned (PBS with EcoOils HSSE).",
+  "investigationDate": "2026-11-19",
+  "problemStatement": "A temporary water tank fell from its scaffold support on soft ground and damaged the fence and a cable tray.",
+  "expectation": "Temporary tanks stand on a stable, inspected base on prepared ground, clear of fences and cable trays.",
+  "actualCondition": "The tank stood on scaffolding that had not been inspected, on soft and unstable soil, and fell about 1.5 m.",
+  "impactPotential": "Injury to anyone nearby, damage to the fence and cable tray, and damage to cables.",
+  "incidentSequence": "A temporary water tank supplying the PBS toilet was installed on scaffolding. The soil was soft and the scaffold had not been inspected. The tank fell about 1.5 m and damaged the nearby fence and an installed cable tray. The water connection was terminated and recovery of the tank started.",
+  "relatedFacts": "Not yet established: whether anyone was injured or nearby, the tank volume and whether it was full, who built and installed the scaffold and base, what the cable tray carries and whether the cables are damaged or live, the extent of fence and tray damage, and the cause of the soft ground. Photo shows the tank leaning on scaffold tubes on a muddy area with a fence behind.",
+  "supportingDocsStatus": "1 photo. No statements, scaffold tag or installation records.",
+  "fiveWhys": [],
+  "tripodFactors": [],
+  "immediateCauseOther": "Unstable ground and an uninspected scaffold supporting a water tank.",
+  "recommendation": "To be set once PBS submits the investigation with 5-Why and SMART actions.",
+  "correctiveActionsTable": [],
+  "rootCause": "To be determined.",
+  "corrective": "Immediate: water connection terminated; area barricaded; tank recovery commenced; fence, cable tray and cables inspected; scaffold taken out of use.",
+  "earlyLearnings": {
+    "whatHappened": "A temporary water tank on an uninspected scaffold fell about 1.5 m on soft ground and damaged a fence and cable tray.",
+    "earlyFindings": "The scaffold had not been inspected.\nThe ground was soft and unstable.\nThe fence and a cable tray were damaged.",
+    "keyLearnings": "No scaffold is used until it is inspected and tagged.\nTemporary tanks stand on a stable base, never on soft ground.\nKeep temporary installations clear of cable trays and fences.",
+    "immediateActions": "Water terminated, area barricaded, recovery commenced, damage and cables inspected, scaffold out of use.",
+    "lsrRule": "",
+    "preparedBy": "HSSE Manager - Project",
+    "standDownDate": ""
+  }
 };
 
 
@@ -8316,6 +8749,9 @@ async function loadIncidents(){
   const changed84 = backfillEosm084();
   const changed87 = backfillEosm087();
   const changed85 = backfillEosm085();
+  const changed88 = backfillEosm088();
+  const changed89 = backfillEosm089();
+  const changed90 = backfillEosm090();
   const changed57 = backfillEosm057();
   const changed59 = backfillEosm059();
   const changed60 = backfillEosm060();
@@ -8334,7 +8770,7 @@ async function loadIncidents(){
   const changed55 = backfillEosm055();
   const changed58 = backfillEosm058();
   const changed71 = backfillEosm071();
-  if((changed1 || changed2 || changed3 || changed4 || changed5 || changed6 || changed7 || changed8 || changed9 || changed70 || changed10 || changed11 || changed12 || changed13 || changed14 || changed15 || changed16 || changed17 || changed18 || changed19 || changed20 || changed21 || changed22 || changed23 || changed24 || changed25 || changed26 || changed27 || changed29 || changed30 || changed31 || changed32 || changed33 || changed34 || changed35 || changed36 || changed37 || changed38 || changed72b || changed73b || changed39b || changed40 || changed41 || changed42 || changed74b || changed75b || changed43 || changed44 || changed45 || changed46 || changed47 || changed48 || changed49 || changed50 || changed51 || changed54 || changed56 || changed76 || changed77 || changed78 || changed79 || changed80 || changed81 || changed82 || changed83 || changed86 || changed84 || changed87 || changed85 || changed57 || changed59 || changed60 || changed61 || changed62 || changed63 || changed64 || changed65 || changed66 || changed67 || changed68 || changed69 || changed71 || changed52 || changed28 || changed53 || changed55 || changed58 || wireRopeIdx > -1) && !loadFailed && JSON.stringify(incidents) !== loadedSig){
+  if((changed1 || changed2 || changed3 || changed4 || changed5 || changed6 || changed7 || changed8 || changed9 || changed70 || changed10 || changed11 || changed12 || changed13 || changed14 || changed15 || changed16 || changed17 || changed18 || changed19 || changed20 || changed21 || changed22 || changed23 || changed24 || changed25 || changed26 || changed27 || changed29 || changed30 || changed31 || changed32 || changed33 || changed34 || changed35 || changed36 || changed37 || changed38 || changed72b || changed73b || changed39b || changed40 || changed41 || changed42 || changed74b || changed75b || changed43 || changed44 || changed45 || changed46 || changed47 || changed48 || changed49 || changed50 || changed51 || changed54 || changed56 || changed76 || changed77 || changed78 || changed79 || changed80 || changed81 || changed82 || changed83 || changed86 || changed84 || changed87 || changed85 || changed88 || changed89 || changed90 || changed57 || changed59 || changed60 || changed61 || changed62 || changed63 || changed64 || changed65 || changed66 || changed67 || changed68 || changed69 || changed71 || changed52 || changed28 || changed53 || changed55 || changed58 || wireRopeIdx > -1) && !loadFailed && JSON.stringify(incidents) !== loadedSig){
     await saveIncidents();
   }
   renderAll();
@@ -9922,7 +10358,10 @@ const DRIVE_FOLDER_IDS = {
   '084':'12gB0ZWfDHWfCvxigaqmg2c1bBCUlJJ2Q',
   '085':'1EFhtCdkK_4sqmES1u6Ku_SnFf433SUf4',
   '086':'1YSyGd9-O_Y5384KhkqRwOR2oOiFmlomT',
-  '087':'15A7XIlyt0Pn1tHyLo9ynYkQZyv92lYWA'
+  '087':'15A7XIlyt0Pn1tHyLo9ynYkQZyv92lYWA',
+  '088':'1Rwi0TLkj3gT1b96SGJAsIsUwza22IsmX',
+  '089':'1cfpTsQNuiOtQsVXQl4ZBr_iAsaIyjPQo',
+  '090':'1UUY8RZ0mSqe33uaShxnl541fukhDWBjZ'
 };
 function driveUrlForRec(rec){
   const mm = /^EOSM-(\d+)/i.exec((rec && rec.eosm) || '');
@@ -11095,7 +11534,7 @@ populateTripodChecklist();
 updateRiskReadout();
 toggleContractorOther();
 
-const APP_VERSION = '1.4.5';
+const APP_VERSION = '1.4.6';
 
 function renderAppVersion(){
   const versionEl = document.getElementById('app-version-label');
