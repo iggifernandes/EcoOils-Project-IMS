@@ -9177,7 +9177,7 @@ function renderActionItems(){
       <td style="padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top;">${escapeHtml(a.dateIssued||'')}</td>
       <td style="padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; word-break:break-word;">${escapeHtml(a.targetDate||'')}</td>
       <td style="padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top;"><span class="status-pill" style="${a.status==='Closed - Ongoing' ? 'color:var(--amber); border-color:var(--amber-dim);' : 'color:var(--green);'}">${escapeHtml(a.status||'—')}</span></td>
-      <td style="padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top;">${(a.closeoutEvidence||[]).length ? `${a.closeoutEvidence.length} file${a.closeoutEvidence.length>1?'s':''}` : (a.status==='Closed' ? '<span style="color:var(--red);">Missing</span>' : '—')}</td>
+      <td style="padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top;">${(a.closeoutEvidence||[]).length ? `${a.closeoutEvidence.length} file${a.closeoutEvidence.length>1?'s':''}` : (a.closedNoEvidence ? '<span style="color:var(--amber);">Comment only</span>' : (a.status==='Closed' ? '<span style="color:var(--red);">Missing</span>' : '—'))}</td>
     </tr>
   `).join('');
 
@@ -9956,7 +9956,9 @@ function renderInvActions(){
           </div>
         </div>
         <div>
-          <label style="margin-top:0; font-size:11px;">Justification for close-out (optional)</label>
+          <label style="margin-top:0; font-size:11px; display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" class="inv-action-noev" data-ri="${ri}" ${row.closedNoEvidence?'checked':''} style="width:auto; margin:0;"> Close with comment only (no evidence)</label>
+          <div class="ram-hint" style="margin:2px 0 6px;">For meetings, ongoing behaviours and instructions with nothing to upload. A comment is required; the closer and date are recorded.</div>
+          <label style="margin-top:0; font-size:11px;">Close-out comment / justification${row.closedNoEvidence?' (required)':' (optional)'}</label>
           <textarea class="inv-action-input" data-field="closeoutJustification" data-ri="${ri}" style="min-height:44px; font-size:12px;" placeholder="Why this action item is considered closed, if the evidence alone doesn't make it obvious">${escapeHtml(row.closeoutJustification||'')}</textarea>
         </div>
       </div>
@@ -9969,6 +9971,15 @@ function renderInvActions(){
     };
     inp.addEventListener('input', handler);
     inp.addEventListener('change', handler);
+  });
+  el.querySelectorAll('.inv-action-noev').forEach(cb=>{
+    cb.addEventListener('change', e=>{
+      const ri = e.target.dataset.ri;
+      invActions[ri].closedNoEvidence = e.target.checked;
+      if(e.target.checked){ invActions[ri].closedBy = invActions[ri].closedBy || 'HSSE Manager'; invActions[ri].closedAt = invActions[ri].closedAt || new Date().toISOString().slice(0,10); if(invActions[ri].status!=='Closed' && invActions[ri].status!=='Closed - Ongoing') invActions[ri].status = 'Closed'; }
+      else { delete invActions[ri].closedBy; delete invActions[ri].closedAt; }
+      renderInvActions();
+    });
   });
   el.querySelectorAll('.inv-action-evidence-file').forEach(inp=>{
     inp.addEventListener('change', async e=>{
@@ -10099,7 +10110,12 @@ document.getElementById('btn-inv-cancel').addEventListener('click', ()=>{
 document.getElementById('btn-inv-save').addEventListener('click', async ()=>{
   const rec = incidents.find(r=>r.id===investigationTargetId);
   if(!rec) return;
-  const closedWithoutEvidence = invActions.find(a => a.status==='Closed' && (!a.closeoutEvidence || !a.closeoutEvidence.length));
+  const noCommentClose = invActions.find(a => a.closedNoEvidence && !(a.closeoutJustification||'').trim());
+  if(noCommentClose){
+    toast(`"${noCommentClose.description || 'That action item'}" is set to close with comment only — type the close-out comment first`);
+    return;
+  }
+  const closedWithoutEvidence = invActions.find(a => a.status==='Closed' && !a.closedNoEvidence && (!a.closeoutEvidence || !a.closeoutEvidence.length));
   if(closedWithoutEvidence){
     toast(`"${closedWithoutEvidence.description || 'That action item'}" is marked Closed but has no close-out evidence uploaded — add evidence first`);
     return;
@@ -10225,6 +10241,7 @@ function buildIncidentDetailHtml(rec){
             ${(a.closeoutEvidence||[]).length
               ? a.closeoutEvidence.map(f=>`<a href="#" onclick="openImagePreview('${f.driveUrl || f.dataUrl}', 'Close-out evidence', '${escapeHtml(f.filename||'evidence')}'); return false;" style="color:var(--amber); text-decoration:none; display:block;">${escapeHtml(f.filename||'file')}</a>`).join('')
               : '—'}
+            ${a.closedNoEvidence ? `<div style="color:var(--amber); margin-top:2px;">Closed with comment only${a.closedBy?` by ${escapeHtml(a.closedBy)}`:''}${a.closedAt?`, ${escapeHtml(a.closedAt)}`:''}</div>` : ''}
             ${a.closeoutJustification ? `<div style="color:var(--text-faint); margin-top:2px;">${escapeHtml(a.closeoutJustification)}</div>` : ''}
           </td>
         </tr>`).join('')}
@@ -11534,7 +11551,7 @@ populateTripodChecklist();
 updateRiskReadout();
 toggleContractorOther();
 
-const APP_VERSION = '1.4.7';
+const APP_VERSION = '1.4.8';
 
 function renderAppVersion(){
   const versionEl = document.getElementById('app-version-label');
