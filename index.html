@@ -1949,8 +1949,19 @@ function backfillByEosm(prefix, data){
   const rec = incidents[idx];
   // Keep photos/documents the user uploaded: seeded data with no attachments must not wipe them.
   const keepAttach = (!data.attachments || !data.attachments.length) ? (rec.attachments || []) : null;
+  // Keep actions that were closed in the app: seeded data must not re-open them.
+  const oldActs = rec.correctiveActionsTable || [];
   Object.assign(rec, data, arrays);
   if(keepAttach) rec.attachments = keepAttach;
+  const keyOf = a => String(a.description||'').trim().toLowerCase();
+  const closedOld = {};
+  oldActs.forEach(a=>{ if(/^Closed/.test(a.status||'')) closedOld[keyOf(a)] = a; });
+  (rec.correctiveActionsTable||[]).forEach(a=>{
+    const o = closedOld[keyOf(a)];
+    if(o && !/^Closed/.test(a.status||'')){
+      ['status','closeoutEvidence','closeoutJustification','closedNoEvidence','closedAt'].forEach(k=>{ if(o[k] !== undefined) a[k] = o[k]; });
+    }
+  });
   return true;
 }
 function backfillEosm001(){ return backfillByEosm('EOSM-001', EOSM001_DATA); }
@@ -8729,6 +8740,28 @@ const EOSM058_DATA = {
 
 
 let loadFailed = false;
+
+// One-off: close action items that need no evidence, with a comment (approved 2026-12-14).
+const COMMENT_CLOSURES = {'EOSM-010':{1:["Conducted by the contractor; attendance record not retained. Closed on the contractor's confirmation.", "Closed"],2:["Disciplinary action taken by the contractor under its HR process; record held by the contractor (confidential).", "Closed"],3:["Conducted by the contractor; attendance record not retained. Closed on the contractor's confirmation.", "Closed"],4:["Implemented through daily TBM and contractor HSSE supervision; continuing as site practice.", "Closed"],5:["Implemented through daily TBM and contractor HSSE supervision; continuing as site practice.", "Closed"],6:["Implemented through daily TBM and contractor HSSE supervision; continuing as site practice.", "Closed"],9:["Implemented through daily TBM and contractor HSSE supervision; continuing as site practice.", "Closed"]},'EOSM-011':{1:["Conducted by the contractor; attendance record not retained. Closed on the contractor's confirmation.", "Closed"],2:["Implemented through daily TBM and contractor HSSE supervision; continuing as site practice.", "Closed"],3:["Implemented through daily TBM and contractor HSSE supervision; continuing as site practice.", "Closed"],4:["Implemented through daily TBM and contractor HSSE supervision; continuing as site practice.", "Closed"],6:["Implemented through daily TBM and contractor HSSE supervision; continuing as site practice.", "Closed"],8:["Implemented through daily TBM and contractor HSSE supervision; continuing as site practice.", "Closed"],9:["Implemented through daily TBM and contractor HSSE supervision; continuing as site practice.", "Closed"]},'EOSM-012':{2:["Disciplinary action taken by the contractor under its HR process; record held by the contractor (confidential).", "Closed"],3:["Disciplinary action taken by the contractor under its HR process; record held by the contractor (confidential).", "Closed"],4:["Implemented through daily TBM and contractor HSSE supervision; continuing as site practice.", "Closed"]},'EOSM-014':{2:["Disciplinary action taken by the contractor under its HR process; record held by the contractor (confidential).", "Closed"],3:["Lessons learned shared across the Project Work Group and Supervision.", "Closed"]},'EOSM-015':{1:["Conducted by the contractor; attendance record not retained. Closed on the contractor's confirmation.", "Closed"],2:["Conducted by the contractor; attendance record not retained. Closed on the contractor's confirmation.", "Closed"]},'EOSM-016':{2:["Rigging and webbing-binding instructions reinforced by the supervisor; HSE supervision applied to the activity.", "Closed"],3:["Rigging and webbing-binding instructions reinforced by the supervisor; HSE supervision applied to the activity.", "Closed"],4:["Rigging and webbing-binding instructions reinforced by the supervisor; HSE supervision applied to the activity.", "Closed"]},'EOSM-018':{2:["Supervisors and direct employees coached on the requirement.", "Closed"],3:["Lessons learned shared with the Project and Supervision Working Group.", "Closed"]},'EOSM-019':{1:["Conducted by the contractor; attendance record not retained. Closed on the contractor's confirmation.", "Closed"],2:["Disciplinary action taken by the contractor under its HR process; record held by the contractor (confidential).", "Closed"],3:["Disciplinary action taken by the contractor under its HR process; record held by the contractor (confidential).", "Closed"]},'EOSM-020':{1:["Vendor and visitor induction is required before site entry and applied through the site induction process.", "Closed"],2:["Requirement communicated to contractor supervision and reinforced in work planning; compliance checked through HSSE field observations.", "Closed"],3:["Requirement communicated to contractor supervision and reinforced in work planning; compliance checked through HSSE field observations.", "Closed"]},'EOSM-021':{4:["Sling inspection before every lift is part of the routine pre-lift check.", "Closed - Ongoing"]},'EOSM-022':{2:["Implemented through daily TBM and contractor HSSE supervision; continuing as site practice.", "Closed"],3:["Implemented through daily TBM and contractor HSSE supervision; continuing as site practice.", "Closed"],4:["Conducted by the contractor; attendance record not retained. Closed on the contractor's confirmation.", "Closed"]},'EOSM-023':{1:["Conducted by the contractor; attendance record not retained. Closed on the contractor's confirmation.", "Closed"]},'EOSM-024':{2:["Requirement communicated to contractor supervision and reinforced in work planning; compliance checked through HSSE field observations.", "Closed"],3:["Requirement communicated to contractor supervision and reinforced in work planning; compliance checked through HSSE field observations.", "Closed"]},'EOSM-027':{1:["Requirement communicated to contractor supervision and reinforced in work planning; compliance checked through HSSE field observations.", "Closed"],2:["Requirement communicated to contractor supervision and reinforced in work planning; compliance checked through HSSE field observations.", "Closed"],3:["Requirement communicated to contractor supervision and reinforced in work planning; compliance checked through HSSE field observations.", "Closed"]},'EOSM-032':{3:["Disciplinary action taken by the contractor under its HR process; record held by the contractor (confidential).", "Closed"]},'EOSM-040':{4:["Disciplinary action taken by the contractor under its HR process; record held by the contractor (confidential).", "Closed"]},'EOSM-044':{6:["EcoOils HSSE carries out unannounced surveillance of PBS lifting operations as a continuing practice.", "Closed - Ongoing"]},'EOSM-049':{2:["Disciplinary action taken by the contractor under its HR process; record held by the contractor (confidential).", "Closed"]},'EOSM-053':{1:["Management coordination meeting held; mitigation and preventive measures agreed with contractor management.", "Closed"],2:["Implemented and continuing as routine site practice under contractor supervision and EcoOils HSSE observation.", "Closed - Ongoing"]},'EOSM-069':{1:["Management coordination meeting held; mitigation and preventive measures agreed with contractor management.", "Closed"],3:["Implemented and continuing as routine site practice under contractor supervision and EcoOils HSSE observation.", "Closed - Ongoing"],4:["Implemented and continuing as routine site practice under contractor supervision and EcoOils HSSE observation.", "Closed - Ongoing"]},'EOSM-072':{3:["Disciplinary action taken by the contractor under its HR process; record held by the contractor (confidential).", "Closed"],5:["Campaign carried out by the contractor with collective commitment from personnel.", "Closed"]},'EOSM-073':{4:["Implemented and continuing as routine site practice under contractor supervision and EcoOils HSSE observation.", "Closed - Ongoing"],6:["Disciplinary action taken by the contractor under its HR process; record held by the contractor (confidential).", "Closed"],8:["Campaign carried out by the contractor with collective commitment from personnel.", "Closed"]}};
+function applyCommentClosures(){
+  let changed = false;
+  Object.keys(COMMENT_CLOSURES).forEach(prefix=>{
+    const rec = incidents.find(i=>{ const m=(i.eosm||'').trim().toUpperCase(); return m===prefix || m.startsWith(prefix+'-'); });
+    if(!rec || !rec.correctiveActionsTable) return;
+    const rows = COMMENT_CLOSURES[prefix];
+    Object.keys(rows).forEach(n=>{
+      const a = rec.correctiveActionsTable[Number(n)-1];
+      if(!a || /^Closed/.test(a.status||'')) return;
+      a.status = rows[n][1];
+      a.closedNoEvidence = true;
+      a.closeoutJustification = rows[n][0];
+      a.closedAt = '2026-12-14';
+      changed = true;
+    });
+  });
+  return changed;
+}
+
 async function loadIncidents(){
   const key = 'incidents:' + activeProjectId;
   if(SHEETS_ENDPOINT){
@@ -8854,7 +8887,8 @@ async function loadIncidents(){
   const changed55 = backfillEosm055();
   const changed58 = backfillEosm058();
   const changed71 = backfillEosm071();
-  if((changed1 || changed2 || changed3 || changed4 || changed5 || changed6 || changed7 || changed8 || changed9 || changed70 || changed10 || changed11 || changed12 || changed13 || changed14 || changed15 || changed16 || changed17 || changed18 || changed19 || changed20 || changed21 || changed22 || changed23 || changed24 || changed25 || changed26 || changed27 || changed29 || changed30 || changed31 || changed32 || changed33 || changed34 || changed35 || changed36 || changed37 || changed38 || changed72b || changed73b || changed39b || changed40 || changed41 || changed42 || changed74b || changed75b || changed43 || changed44 || changed45 || changed46 || changed47 || changed48 || changed49 || changed50 || changed51 || changed54 || changed56 || changed76 || changed77 || changed78 || changed79 || changed80 || changed81 || changed82 || changed83 || changed86 || changed84 || changed87 || changed85 || changed88 || changed89 || changed90 || changed57 || changed59 || changed60 || changed61 || changed62 || changed63 || changed64 || changed65 || changed66 || changed67 || changed68 || changed69 || changed71 || changed52 || changed28 || changed53 || changed55 || changed58 || wireRopeIdx > -1) && !loadFailed && JSON.stringify(incidents) !== loadedSig){
+  const changedClose = applyCommentClosures();
+  if((changedClose || changed1 || changed2 || changed3 || changed4 || changed5 || changed6 || changed7 || changed8 || changed9 || changed70 || changed10 || changed11 || changed12 || changed13 || changed14 || changed15 || changed16 || changed17 || changed18 || changed19 || changed20 || changed21 || changed22 || changed23 || changed24 || changed25 || changed26 || changed27 || changed29 || changed30 || changed31 || changed32 || changed33 || changed34 || changed35 || changed36 || changed37 || changed38 || changed72b || changed73b || changed39b || changed40 || changed41 || changed42 || changed74b || changed75b || changed43 || changed44 || changed45 || changed46 || changed47 || changed48 || changed49 || changed50 || changed51 || changed54 || changed56 || changed76 || changed77 || changed78 || changed79 || changed80 || changed81 || changed82 || changed83 || changed86 || changed84 || changed87 || changed85 || changed88 || changed89 || changed90 || changed57 || changed59 || changed60 || changed61 || changed62 || changed63 || changed64 || changed65 || changed66 || changed67 || changed68 || changed69 || changed71 || changed52 || changed28 || changed53 || changed55 || changed58 || wireRopeIdx > -1) && !loadFailed && JSON.stringify(incidents) !== loadedSig){
     await saveIncidents();
   }
   renderAll();
@@ -9261,7 +9295,7 @@ function renderActionItems(){
       <td style="padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top;">${escapeHtml(a.dateIssued||'')}</td>
       <td style="padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; word-break:break-word;">${escapeHtml(a.targetDate||'')}</td>
       <td style="padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top;"><span class="status-pill" style="${a.status==='Closed - Ongoing' ? 'color:var(--amber); border-color:var(--amber-dim);' : 'color:var(--green);'}">${escapeHtml(a.status||'—')}</span></td>
-      <td style="padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top;">${(a.closeoutEvidence||[]).length ? `${a.closeoutEvidence.length} file${a.closeoutEvidence.length>1?'s':''}` : (a.closedNoEvidence ? '<span style="color:var(--amber);">Comment only</span>' : (a.status==='Closed' ? '<span style="color:var(--red);">Missing</span>' : '—'))}</td>
+      <td style="padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top;">${(a.closeoutEvidence||[]).length ? `${a.closeoutEvidence.length} file${a.closeoutEvidence.length>1?'s':''}` : (a.closedNoEvidence ? '<span style="color:var(--amber);">Closed with comment</span>' : (a.status==='Closed' ? '<span style="color:var(--red);">Missing</span>' : '—'))}</td>
     </tr>
   `).join('');
 
@@ -10041,7 +10075,7 @@ function renderInvActions(){
         </div>
         <div>
           <label style="margin-top:0; font-size:11px; display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" class="inv-action-noev" data-ri="${ri}" ${row.closedNoEvidence?'checked':''} style="width:auto; margin:0;"> Close with comment only (no evidence)</label>
-          <div class="ram-hint" style="margin:2px 0 6px;">For meetings, ongoing behaviours and instructions with nothing to upload. A comment is required; the closer and date are recorded.</div>
+          <div class="ram-hint" style="margin:2px 0 6px;">For meetings, ongoing behaviours and instructions with nothing to upload. A comment is required.</div>
           <label style="margin-top:0; font-size:11px;">Close-out comment / justification${row.closedNoEvidence?' (required)':' (optional)'}</label>
           <textarea class="inv-action-input" data-field="closeoutJustification" data-ri="${ri}" style="min-height:44px; font-size:12px;" placeholder="Why this action item is considered closed, if the evidence alone doesn't make it obvious">${escapeHtml(row.closeoutJustification||'')}</textarea>
         </div>
@@ -10060,8 +10094,8 @@ function renderInvActions(){
     cb.addEventListener('change', e=>{
       const ri = e.target.dataset.ri;
       invActions[ri].closedNoEvidence = e.target.checked;
-      if(e.target.checked){ invActions[ri].closedBy = invActions[ri].closedBy || 'HSSE Manager'; invActions[ri].closedAt = invActions[ri].closedAt || new Date().toISOString().slice(0,10); if(invActions[ri].status!=='Closed' && invActions[ri].status!=='Closed - Ongoing') invActions[ri].status = 'Closed'; }
-      else { delete invActions[ri].closedBy; delete invActions[ri].closedAt; }
+      if(e.target.checked){ invActions[ri].closedAt = invActions[ri].closedAt || new Date().toISOString().slice(0,10); if(invActions[ri].status!=='Closed' && invActions[ri].status!=='Closed - Ongoing') invActions[ri].status = 'Closed'; }
+      else { delete invActions[ri].closedAt; }
       renderInvActions();
     });
   });
@@ -10325,7 +10359,7 @@ function buildIncidentDetailHtml(rec){
             ${(a.closeoutEvidence||[]).length
               ? a.closeoutEvidence.map(f=>`<a href="#" onclick="openImagePreview('${f.driveUrl || f.dataUrl}', 'Close-out evidence', '${escapeHtml(f.filename||'evidence')}'); return false;" style="color:var(--amber); text-decoration:none; display:block;">${escapeHtml(f.filename||'file')}</a>`).join('')
               : '—'}
-            ${a.closedNoEvidence ? `<div style="color:var(--amber); margin-top:2px;">Closed with comment only${a.closedBy?` by ${escapeHtml(a.closedBy)}`:''}${a.closedAt?`, ${escapeHtml(a.closedAt)}`:''}</div>` : ''}
+            ${a.closedNoEvidence ? `<div style="color:var(--amber); margin-top:2px;">Closed with comment</div>` : ''}
             ${a.closeoutJustification ? `<div style="color:var(--text-faint); margin-top:2px;">${escapeHtml(a.closeoutJustification)}</div>` : ''}
           </td>
         </tr>`).join('')}
@@ -11635,7 +11669,7 @@ populateTripodChecklist();
 updateRiskReadout();
 toggleContractorOther();
 
-const APP_VERSION = '1.4.10';
+const APP_VERSION = '1.4.11';
 
 function renderAppVersion(){
   const versionEl = document.getElementById('app-version-label');
